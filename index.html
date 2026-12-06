@@ -30,7 +30,17 @@
       <button type="submit">Add expense</button>
     </form>
     <p>Total Expenses: <span id="expense-total"></span></p>
-    <ul id="expense-list"></ul>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Description</th>
+          <th scope="col">Price</th>
+          <th scope="col">Date</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="expense-list"></tbody>
+    </table>
     <script src="script.js"></script>
   </body>
 </html>
