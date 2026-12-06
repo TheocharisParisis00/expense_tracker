@@ -26,6 +26,7 @@ const expenseList = document.getElementById("expense-list");
 const expenseForm = document.getElementById("expense-form");
 const showTotalExpenses = document.getElementById("expense-total");
 const submitButton = expenseForm.querySelector('button[type="submit"]');
+const themeToogle = document.getElementById("theme-toogle");
 let editingExpenseId = null;
 //Functions
 function renderExpenses() {
@@ -108,6 +109,13 @@ function resetExpenseForm() {
 }
 
 // Running Code
+themeToogle.addEventListener("click", () => {
+  const root = document.documentElement;
+  const isDark = root.dataset.theme === "dark";
+
+  root.dataset.theme = isDark ? "light" : "dark";
+  themeToogle.textContent = isDark ? "Dark Mode" : "Ligt Mode";
+});
 expenseForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const description = document

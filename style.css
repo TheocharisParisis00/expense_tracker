@@ -307,3 +307,23 @@ tbody td:last-child button:first-of-type:hover {
     padding-inline: 0.45rem;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  :root,
+  body,
+  #expense-form,
+  #expense-form label,
+  #expense-form input,
+  button,
+  body > p,
+  #expense-total,
+  table,
+  thead th,
+  tbody tr,
+  tbody td {
+    transition:
+      background-color 220ms ease,
+      color 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+}
