@@ -1,0 +1,309 @@
+:root {
+  color-scheme: light;
+  --page: #f3f5ef;
+  --surface: #ffffff;
+  --subtle: #edf2eb;
+  --hover: #f6f8f4;
+  --text: #192923;
+  --muted: #52635a;
+  --border: #d7e0d8;
+  --input-border: #8c9f93;
+  --accent: #205b46;
+  --accent-hover: #144735;
+  --on-accent: #ffffff;
+  --focus: #256c55;
+  --danger: #a23138;
+  --danger-bg: #fbeef0;
+  --danger-hover: #f7dce0;
+  --shadow: 0 12px 30px rgb(27 49 37 / 7%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #111915;
+  --surface: #1b2620;
+  --subtle: #24352b;
+  --hover: #202e26;
+  --text: #f0f6f1;
+  --muted: #b7c8bc;
+  --border: #374b3f;
+  --input-border: #71897b;
+  --accent: #9cdebb;
+  --accent-hover: #b8eccf;
+  --on-accent: #12271d;
+  --focus: #a7e8c6;
+  --danger: #ffb6bc;
+  --danger-bg: #3a252a;
+  --danger-hover: #492b32;
+  --shadow: 0 12px 30px rgb(0 0 0 / 20%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--page);
+}
+
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem 1rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem);
+  color: var(--text);
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+#expense-form,
+body > p,
+body > table {
+  grid-column: 1 / -1;
+}
+
+#expense-form {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+#expense-form label {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+#expense-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--input-border);
+  border-radius: 0.5rem;
+  background: var(--page);
+  color: var(--text);
+}
+
+button {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--subtle);
+}
+
+:where(input, button):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+#expense-form button[type="submit"] {
+  grid-column: 1 / -1;
+  justify-self: end;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+#expense-form button[type="submit"]:hover {
+  background: var(--accent-hover);
+}
+
+#theme-toggle {
+  justify-self: end;
+  min-height: 2.75rem;
+  white-space: nowrap;
+}
+
+body > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--subtle);
+  color: var(--muted);
+  font-weight: 650;
+}
+
+#expense-total {
+  color: var(--accent);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border: 1px solid var(--border);
+  border-spacing: 0;
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+thead th {
+  background: var(--subtle);
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+thead th:first-child {
+  width: 34%;
+  border-start-start-radius: calc(1rem - 1px);
+}
+
+thead th:last-child {
+  width: 25%;
+  border-start-end-radius: calc(1rem - 1px);
+}
+
+th,
+td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+tbody td {
+  border-top: 1px solid var(--border);
+}
+
+tbody tr:hover {
+  background: var(--hover);
+}
+
+tbody tr:last-child td:first-child {
+  border-end-start-radius: calc(1rem - 1px);
+}
+
+tbody tr:last-child td:last-child {
+  border-end-end-radius: calc(1rem - 1px);
+}
+
+tbody td:first-child {
+  font-weight: 650;
+}
+
+tbody td:nth-child(2),
+tbody td:nth-child(3) {
+  font-variant-numeric: tabular-nums;
+}
+
+tbody td:last-child button {
+  margin: 0.15rem 0.35rem 0.15rem 0;
+}
+
+tbody td:last-child button:first-of-type {
+  border-color: transparent;
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+tbody td:last-child button:first-of-type:hover {
+  background: var(--danger-hover);
+}
+
+@media (max-width: 48rem) {
+  #expense-form {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.65rem 0.8rem;
+  }
+
+  th,
+  td {
+    padding: 0.65rem;
+  }
+}
+
+@media (max-width: 31rem) {
+  body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  #theme-toggle {
+    justify-self: start;
+  }
+
+  #expense-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #expense-form label:not(:first-child) {
+    margin-top: 0.35rem;
+  }
+
+  #expense-form button[type="submit"] {
+    justify-self: stretch;
+    margin-top: 0.35rem;
+  }
+
+  thead th:first-child {
+    width: 30%;
+  }
+
+  thead th:last-child {
+    width: 27%;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 0.35rem;
+    font-size: 0.875rem;
+  }
+
+  thead th {
+    font-size: 0.67rem;
+    letter-spacing: 0;
+  }
+
+  tbody td:last-child button {
+    min-height: 2.75rem;
+    margin-inline-end: 0;
+    padding-inline: 0.45rem;
+  }
+}
